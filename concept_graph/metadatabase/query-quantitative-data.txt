@@ -1,0 +1,1 @@
+http://export.arxiv.org/api/query?search_query=all:imatinib+AND+all:pharmacokinetic+AND+%28all:%22absorption+rate+constant%22+OR+all:bioavailability+OR+all:%22volume+of+distribution%22+OR+all:clearance%29&start=0&max_results=200&sortBy=submittedDate&sortOrder=ascending
