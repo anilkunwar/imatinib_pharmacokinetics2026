@@ -1,1 +1,34 @@
-
+TITLE-ABS-KEY (
+  imatinib
+  AND pharmacokinetic*
+  AND (
+        "absorption rate constant"
+     OR "ka"
+     OR "k(a)"
+     OR "bioavailability"
+     OR "volume of distribution"
+     OR "vd"
+     OR "vd/f"
+     OR "apparent volume"
+     OR "volume of distribution at steady state"
+     OR "vdss"
+     OR "clearance"
+     OR "cl"
+     OR "cl/f"
+     OR "systemic clearance"
+     OR "total body clearance"
+     OR "oral clearance"
+  )
+)
+AND PUBYEAR < 2022
+AND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "cp" ) )
+AND LIMIT-TO ( LANGUAGE , "English" )
+AND EXCLUDE ( DOCTYPE , "re" )
+AND EXCLUDE ( DOCTYPE , "ed" )
+AND EXCLUDE ( DOCTYPE , "ch" )
+AND EXCLUDE ( DOCTYPE , "bk" )
+AND EXCLUDE ( DOCTYPE , "cr" )
+AND EXCLUDE ( DOCTYPE , "no" )
+AND EXCLUDE ( DOCTYPE , "le" )
+AND EXCLUDE ( DOCTYPE , "sh" )
+AND EXCLUDE ( DOCTYPE , "ab" )
