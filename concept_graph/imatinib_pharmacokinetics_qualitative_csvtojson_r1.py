@@ -1,6 +1,6 @@
 """
-Imatinib Pharmacokinetics Metadatabase - CSV to JSON Converter
-- Read CSV files from local 'imatinib_metadatabase' folder (if present)
+Imatinib Qualitative Pharmacokinetics Metadatabase - CSV to JSON Converter
+- Read CSV files from local 'qualitative_information_metadatabase' folder (if present)
 - Also accept user uploads (e.g., from GitHub: imatinib_pharmacokinetics_qualitative_knowledge.csv)
 - All articles get unique UUIDs and are combined into a single JSON
 - Supports deduplication by DOI, EID, or Scopus ID
@@ -174,24 +174,24 @@ def get_csv_files_from_folder(folder_path: str) -> List[Path]:
     return csv_files
 
 
-def find_metadatabase_folder() -> str:
+def find_qualitative_metadatabase_folder() -> str:
     """
-    Auto-detect the imatinib metadatabase folder by checking common paths.
+    Auto-detect the imatinib QUALITATIVE metadatabase folder by checking common paths.
     Uses os.path.join for all path operations.
     """
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
+    # Prioritize "qualitative" specific folder names to avoid quantitative data mix-ups
     candidates = [
-        os.path.join(script_dir, "imatinib_metadatabase"),
-        os.path.join(script_dir, "imatinib_pharmacokinetics_metadatabase"),
-        os.path.join(script_dir, "metadatabase"),
-        os.path.join(script_dir, "database", "imatinib_metadatabase"),
-        os.path.join(script_dir, "data", "imatinib_metadatabase"),
-        os.path.join(os.getcwd(), "imatinib_metadatabase"),
-        os.path.join(os.getcwd(), "imatinib_pharmacokinetics_metadatabase"),
-        os.path.join(os.getcwd(), "metadatabase"),
-        "imatinib_metadatabase",
-        "metadatabase",
+        os.path.join(script_dir, "qualitative_information_metadatabase"),
+        os.path.join(script_dir, "imatinib_qualitative_metadatabase"),
+        os.path.join(script_dir, "qualitative_metadatabase"),
+        os.path.join(script_dir, "metadatabase", "qualitative"),
+        os.path.join(os.getcwd(), "qualitative_information_metadatabase"),
+        os.path.join(os.getcwd(), "imatinib_qualitative_metadatabase"),
+        os.path.join(os.getcwd(), "qualitative_metadatabase"),
+        "qualitative_information_metadatabase",
+        "qualitative_metadatabase",
     ]
 
     for path in candidates:
@@ -204,7 +204,7 @@ def find_metadatabase_folder() -> str:
             except Exception:
                 pass
     
-    return "imatinib_metadatabase"  # Default fallback
+    return "qualitative_information_metadatabase"  # Default fallback
 
 
 def process_file_from_path(file_path: Path) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
@@ -335,21 +335,21 @@ def format_file_size(size_bytes: int) -> str:
 
 def main():
     st.set_page_config(
-        page_title="Imatinib Metadatabase CSV to JSON",
+        page_title="Imatinib Qualitative Metadatabase CSV to JSON",
         page_icon="💊",
         layout="wide",
         menu_items={
             'Get Help': 'https://github.com/anilkunwar/imatinib_pharmacokinetics2026',
             'Report a bug': 'https://github.com/anilkunwar/imatinib_pharmacokinetics2026/issues',
-            'About': "### Imatinib Pharmacokinetics Metadatabase Converter\n\nConvert Scopus export CSV files to a unified, strict JSON format with unique IDs."
+            'About': "### Imatinib Qualitative Pharmacokinetics Metadatabase Converter\n\nConvert Scopus export CSV files to a unified, strict JSON format with unique IDs."
         }
     )
 
-    st.title("💊 Imatinib Pharmacokinetics Metadatabase Converter")
+    st.title("💊 Imatinib Qualitative Pharmacokinetics Metadatabase Converter")
     st.markdown(
-        "**Convert Scopus export CSV files to unified JSON format for the Imatinib Metadatabase**\n\n"
+        "**Convert Scopus export CSV files to unified JSON format for the Imatinib Qualitative Metadatabase**\n\n"
         "**Features:**\n"
-        "- ✅ Auto-detect CSV files in `imatinib_metadatabase` folder\n"
+        "- ✅ Auto-detect CSV files in `qualitative_information_metadatabase` folder\n"
         "- ✅ Upload additional CSV files (e.g., `imatinib_pharmacokinetics_qualitative_knowledge.csv`)\n"
         "- ✅ Handle multi-section CSV exports (separated by blank lines)\n"
         "- ✅ Assign unique UUID v4 to every article\n"
@@ -361,12 +361,12 @@ def main():
         st.header("⚙️ Settings")
 
         st.subheader("📁 Source Folder")
-        default_folder = find_metadatabase_folder()
+        default_folder = find_qualitative_metadatabase_folder()
 
         folder_path_input = st.text_input(
             "CSV folder path (relative or absolute)",
             value=default_folder,
-            help="Enter path to folder containing Imatinib CSV exports. Auto-detected from common locations."
+            help="Enter path to folder containing Imatinib Qualitative CSV exports. Auto-detected from common locations."
         )
 
         resolved_path = os.path.normpath(os.path.join(os.getcwd(), folder_path_input)) if not os.path.isabs(folder_path_input) else os.path.normpath(folder_path_input)
@@ -411,7 +411,7 @@ def main():
 
         st.header("📖 How to Use")
         st.markdown(
-            "1. **Folder mode**: Place Scopus CSV exports in the `imatinib_metadatabase` folder\n"
+            "1. **Folder mode**: Place Scopus CSV exports in the `qualitative_information_metadatabase` folder\n"
             "2. **Upload mode**: Download from [GitHub](https://github.com/anilkunwar/imatinib_pharmacokinetics2026/blob/main/concept_graph/metadatabase/imatinib_pharmacokinetics_qualitative_knowledge.csv) and upload below\n"
             "3. **Convert**: Click the button to process all sources\n"
             "4. **Download**: Get your combined, strict-compliance JSON file"
@@ -534,7 +534,7 @@ def main():
         # STRICT JSON COMPLIANCE: allow_nan=False ensures no NaN literals slip through
         combined_json = json.dumps(all_articles, indent=2, ensure_ascii=False, allow_nan=False)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        combined_filename = f"imatinib_metadatabase_combined_{timestamp}.json"
+        combined_filename = f"imatinib_qualitative_metadatabase_combined_{timestamp}.json"
 
         json_size_kb = len(combined_json.encode('utf-8')) / 1024
         st.download_button(
@@ -552,7 +552,7 @@ def main():
                 st.download_button(
                     label="⬇️ Download Minified JSON",
                     data=minified_json,
-                    file_name=f"imatinib_metadatabase_minified_{timestamp}.json",
+                    file_name=f"imatinib_qualitative_metadatabase_minified_{timestamp}.json",
                     mime="application/json",
                     use_container_width=True
                 )
@@ -564,14 +564,14 @@ def main():
                 st.download_button(
                     label="⬇️ Download IDs & DOIs (CSV)",
                     data=id_df.to_csv(index=False),
-                    file_name=f"imatinib_ids_{timestamp}.csv",
+                    file_name=f"imatinib_qualitative_ids_{timestamp}.csv",
                     mime="text/csv",
                     use_container_width=True
                 )
 
     st.divider()
     st.caption(
-        f"Imatinib Pharmacokinetics Metadatabase Converter • "
+        f"Imatinib Qualitative Pharmacokinetics Metadatabase Converter • "
         f"Session: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} • "
         f"Working dir: {os.getcwd()} • "
         "Strict JSON compliance enforced (NaN → null)"
